@@ -1,6 +1,6 @@
 {
   "name": "ha-freeflow",
-  "version": "0.1.0",
+  "version": "0.1.23",
   "description": "Custom Home Assistant Lovelace card for freely configurable energy flow visualization",
   "scripts": {
     "build": "esbuild src/ha-freeflow.ts --bundle --outfile=dist/ha-freeflow.js --format=esm --minify",

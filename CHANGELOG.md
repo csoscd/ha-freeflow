@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.23] - 2026-09-29
+
+### Added
+- `speed_multiplier` per flow and in `defaults`: scales the animation speed of dots and gradient flows. `1.0` = default behavior, `2.0` = twice as fast, `0.5` = half speed. The minimum animation duration is clamped to 0.3 s to prevent visual flickering at very high multipliers.
+
+---
+
 ## [0.1.22] - 2026-08-11
 
 ### Added
