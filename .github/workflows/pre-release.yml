@@ -28,9 +28,10 @@ jobs:
       - name: Derive pre-release tag
         id: tag
         run: |
+          VERSION=$(node -p "require('./package.json').version")
           BRANCH="${GITHUB_REF_NAME}"
           SAFE=$(echo "$BRANCH" | sed 's/[^a-zA-Z0-9._-]/-/g')
-          echo "tag=v0.0.0-${SAFE}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}-${SAFE}" >> "$GITHUB_OUTPUT"
 
       - name: Delete existing pre-release if present
         env:
