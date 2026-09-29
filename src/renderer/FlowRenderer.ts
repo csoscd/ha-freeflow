@@ -125,10 +125,11 @@ export function renderDots(rf: ResolvedFlow, onTap?: (entityId: string) => void)
   const color = resolveColor(rf);
   const id = `flow-${rf.flow.from}-${rf.flow.to}`;
   const effective = effectiveSensorValue(rf);
-  // duration in seconds: 200W→10s, 500W→4s, 1000W→2s, 5000W→1.5s (min)
+  const speedMult = rf.flow.speed_multiplier ?? rf.defaults.speed_multiplier ?? 1.0;
+  // duration in seconds: 200W→10s, 500W→4s, 1000W→2s, 5000W→1.5s (before multiplier)
   const duration = effective === null || effective === 0
     ? 0
-    : Math.max(1.5, Math.min(10, 2000 / Math.abs(effective))).toFixed(1);
+    : Math.max(0.3, Math.max(1.5, Math.min(10, 2000 / Math.abs(effective))) / speedMult).toFixed(1);
   const reverse = effective !== null && effective < 0;
 
   return svg`
@@ -176,6 +177,9 @@ export function renderGradient(rf: ResolvedFlow, onTap?: (entityId: string) => v
   const color = resolveColor(rf);
   const id = `grad-${rf.flow.from}-${rf.flow.to}`;
   const effective = effectiveSensorValue(rf);
+  const speedMult = rf.flow.speed_multiplier ?? rf.defaults.speed_multiplier ?? 1.0;
+  const gradDur = Math.max(0.3, 2 / speedMult).toFixed(2);
+  const gradDurHalf = (Number(gradDur) / 2).toFixed(2);
   const reverse = effective !== null && effective < 0;
   const from = reverse ? '100%' : '0%';
   const to = reverse ? '0%' : '100%';
@@ -185,13 +189,13 @@ export function renderGradient(rf: ResolvedFlow, onTap?: (entityId: string) => v
       <linearGradient id="${id}" x1="${from}" y1="0%" x2="${to}" y2="0%">
         <stop offset="0%" stop-color="${color}" stop-opacity="0">
           ${effective !== null && effective !== 0 ? svg`
-            <animate attributeName="stop-opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="stop-opacity" values="0;1;0" dur="${gradDur}s" repeatCount="indefinite"/>
           ` : svg``}
         </stop>
         <stop offset="50%" stop-color="${color}" stop-opacity="1"/>
         <stop offset="100%" stop-color="${color}" stop-opacity="0">
           ${effective !== null && effective !== 0 ? svg`
-            <animate attributeName="stop-opacity" values="0;1;0" dur="2s" begin="1s" repeatCount="indefinite"/>
+            <animate attributeName="stop-opacity" values="0;1;0" dur="${gradDur}s" begin="${gradDurHalf}s" repeatCount="indefinite"/>
           ` : svg``}
         </stop>
       </linearGradient>

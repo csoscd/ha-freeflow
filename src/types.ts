@@ -52,6 +52,7 @@ export interface FlowConfig {
   value_unit?: string;
   value_position?: 'start' | 'middle' | 'end'; // position of value pill along flow line; default: middle
   value_font_size?: number; // font size multiplier for the value pill, e.g. 1.5 = 50% larger; default: 1.0
+  speed_multiplier?: number; // animation speed multiplier; 1.0 = default, 2.0 = twice as fast; default: 1.0
 }
 
 export interface CardDefaults {
@@ -62,6 +63,7 @@ export interface CardDefaults {
   node_color?: string;
   size?: number;
   hide_if_unavailable?: boolean;
+  speed_multiplier?: number; // animation speed multiplier for all flows; default: 1.0
 }
 
 export interface CardConfig {

@@ -91,6 +91,7 @@ All `defaults` options can be overridden per node or per flow.
 | `node_color` | string | `var(--divider-color)` | Default circle border color for all nodes |
 | `size` | number | `12` | Default node diameter in SVG units (scales with card width) |
 | `hide_if_unavailable` | boolean | `false` | Hide nodes when all entities are unavailable |
+| `speed_multiplier` | number | `1.0` | Animation speed multiplier for all flows. `2.0` = twice as fast, `0.5` = half speed. Can be overridden per flow. |
 
 ---
 
@@ -160,6 +161,7 @@ Each flow defines an animated connection between two nodes.
 | `value_unit` | string | `W` | Unit shown in the value pill |
 | `value_position` | `start` \| `middle` \| `end` | `middle` | Position of the value pill along the flow line: near `from` node (`start`), center (`middle`), or near `to` node (`end`) |
 | `value_font_size` | number | `1.0` | Font size multiplier for the value pill. `1.5` = 50% larger, `0.8` = 20% smaller |
+| `speed_multiplier` | number | `1.0` | Animation speed multiplier for this flow. `2.0` = twice as fast, `0.5` = half speed. Overrides `defaults.speed_multiplier`. |
 
 ### Animation behavior
 
